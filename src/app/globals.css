@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
+@theme {
+  /* ---- color system ---- */
+  --color-cream: #f4efe4;
+  --color-cream-2: #ece3d2;
+  --color-cream-3: #e3d8c1;
+  --color-paper: #faf7f0;
+
+  --color-ink: #1c1712;
+  --color-ink-2: #2c241d;
+  --color-black: #100d0a;
+
+  --color-red: #9a2b1e;
+  --color-red-2: #7c2016;
+  --color-red-3: #b8402c;
+  --color-red-soft: #e7cabf;
+
+  --color-silver: #c9c3b6;
+  --color-silver-2: #a9a294;
+  --color-chrome: #d8d3c7;
+
+  --color-line: rgba(28, 23, 18, 0.12);
+  --color-line-2: rgba(28, 23, 18, 0.22);
+
+  /* ---- type ---- */
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-label-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-marginalia: var(--font-marginalia-family), "Caveat", cursive;
+
+  /* ---- radii ---- */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-xl: 2.5rem;
+
+  /* ---- container ---- */
+  --breakpoint-3xl: 1600px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" on, "cv01" on;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-red);
+  color: var(--color-cream);
+}
+
+/* ---------------------------------------------------- */
+/* Tiled red texture — the real photographic grain from  */
+/* red.png, seamlessly repeated. Used on section-level    */
+/* red backgrounds (Hero, Join CTA), not the whole page.  */
+/* ---------------------------------------------------- */
+.bg-red-texture {
+  background-color: var(--color-red);
+  background-image: url("/assets/red.png");
+  background-repeat: repeat;
+  background-size: 600px 600px;
+}
+
+/* ---------------------------------------------------- */
+/* Grain overlay — fixed, non-interactive, whole viewport */
+/* ---------------------------------------------------- */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+
+/* Local paper grain, used inside cards / photograph placeholders */
+.grain-local {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+
+/* ---------------------------------------------------- */
+/* Utility: hairline rule */
+/* ---------------------------------------------------- */
+.rule {
+  height: 1px;
+  background: var(--color-line);
+}
+
+.balance {
+  text-wrap: balance;
+}
+
+.pretty {
+  text-wrap: pretty;
+}
+
+@keyframes orbital-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbital-spin-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbital-slow {
+  animation: orbital-spin 220s linear infinite;
+}
+
+.animate-orbital-slower {
+  animation: orbital-spin-reverse 320s linear infinite;
+}
+
+/* Exactly cancels .animate-orbital-slower's rotation (same 320s, opposite
+   direction) when applied to a node nested inside it, so the node orbits
+   the group's center while its own label/dot stay upright. */
+.animate-orbital-counter {
+  animation: orbital-spin 320s linear infinite;
+}
+
+@keyframes node-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-node-glow {
+  animation: node-glow 4s ease-in-out infinite;
+}
+
+@keyframes word-rise {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.word-rise {
+  animation: word-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbital-slow,
+  .animate-orbital-slower,
+  .animate-orbital-counter,
+  .animate-node-glow {
+    animation: none;
+  }
+  .word-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

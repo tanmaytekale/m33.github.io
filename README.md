@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# m33
 
-## Getting Started
+The marketing site for m33 — a community for deeptech builders. Built with
+Next.js (App Router) and Tailwind CSS, deployed as a static export to GitHub
+Pages at [m33hq.com](https://m33hq.com).
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app` — routes (App Router). `page.tsx` is the homepage; `events/` is
+  the meetups listing and per-event pages.
+- `src/components` — `sections/` (page-level blocks), `ui/` (shared
+  primitives like `Button`, `BigWords`, `OrbitalField`), `events/` and
+  `cards/` (event-specific pieces), `layout/` (navbar, footer, page header).
+- `src/lib` — `eventsStore.ts` reads meetup data from `content/events.json`;
+  `config.ts` holds the Tally form ID; `founders.ts` is the roster shown in
+  the "room, abstracted" section.
+- `content/events.json` — the source of truth for meetups (past + upcoming).
+  Edit this file and rebuild to add or change an event — there is no admin
+  UI, since the site is a static export with no server to back one.
 
-## Learn More
+## Editing meetups
 
-To learn more about Next.js, take a look at the following resources:
+Add or edit an entry in `content/events.json` (see `EventItem` in
+`src/lib/eventsStore.ts` for the shape), then rebuild. Each event gets its
+own static page at `/events/<slug>`, pre-rendered at build time via
+`generateStaticParams`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This is a fully static export (`output: "export"` in `next.config.ts`) —
+no API routes, no server-rendered pages. `npm run build` produces the site
+in `out/`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and
+publishes `out/` to GitHub Pages. The `public/CNAME` file keeps the custom
+domain (`m33hq.com`) pointed at the deploy.
