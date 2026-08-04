@@ -30,7 +30,10 @@ export default function WhyM33() {
             later — or not at all.
           </p>
 
-          <Marginalia rotate={2} className="self-start text-ink-2/50">
+          <Marginalia
+            rotate={2}
+            className="max-w-[260px] whitespace-normal self-start text-ink-2/50 sm:max-w-none sm:whitespace-nowrap"
+          >
             also: mach 33 is the escape velocity of earth on sea level.
           </Marginalia>
         </Reveal>
