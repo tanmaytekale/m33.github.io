@@ -10,7 +10,7 @@ export default function Footer() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/m33.png" alt="m33" className="h-8 w-auto self-start" />
           <p className="max-w-xs text-sm leading-relaxed text-cream/60">
-            A private community for the world&apos;s most ambitious deeptech builders.
+            A community for the world&apos;s most ambitious deeptech builders.
           </p>
         </div>
 
@@ -18,11 +18,14 @@ export default function Footer() {
           <a href="mailto:hello@m33.build" className="text-cream/60 transition-colors hover:text-red-3">
             hello@m33.build
           </a>
-          <a href="https://twitter.com" className="text-cream/60 transition-colors hover:text-red-3">
+          <a href="https://x.com/m33hq" className="text-cream/60 transition-colors hover:text-red-3">
             Twitter
           </a>
-          <a href="https://github.com" className="text-cream/60 transition-colors hover:text-red-3">
-            Github
+          <a href="https://www.instagram.com/m33.hq" className="text-cream/60 transition-colors hover:text-red-3">
+            Instagram
+          </a>
+          <a href="https://www.linkedin.com/company/m33hq" className="text-cream/60 transition-colors hover:text-red-3">
+            LinkedIn
           </a>
           <Link href="/events" className="text-cream/60 transition-colors hover:text-red-3">
             Meetups

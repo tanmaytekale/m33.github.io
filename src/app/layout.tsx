@@ -32,7 +32,7 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://m33hq.com"),
-  title: "m33 — Build the thing that shouldn't exist yet.",
+  title: "m33",
   description:
     "m33 is a private community for deeptech builders, open now. Point Seven — ₹4,00,000, a full camera kit and 90 days to build, ending on a demo day stage in Bengaluru — comes later for people already in the room.",
   icons: {

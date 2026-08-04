@@ -8,14 +8,9 @@ export default function Mosaic() {
   return (
     <section className="relative overflow-hidden border-t border-line bg-ink py-14 sm:py-20">
       <Container className="flex flex-col gap-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-cream/40">
-            The room, abstracted
-          </span>
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-cream/25">
-            {String(FOUNDERS.length).padStart(2, "0")} / {String(FOUNDERS.length).padStart(2, "0")}
-          </span>
-        </div>
+        <span className="font-mono text-xs uppercase tracking-[0.14em] text-cream/40">
+          The room, abstracted
+        </span>
         <div className="flex flex-wrap justify-center gap-2.5 sm:grid sm:grid-cols-5">
           {FOUNDERS.map((founder) => (
             <figure
