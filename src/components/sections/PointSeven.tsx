@@ -33,7 +33,7 @@ export default function PointSeven() {
             <Tag tone="red">The program</Tag>
             <Tag>Opens later</Tag>
             <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-2/40">
-              Cohort 01 · Bengaluru
+              Cohort 01
             </span>
           </div>
           <div className="flex flex-wrap items-end gap-6">
@@ -42,12 +42,12 @@ export default function PointSeven() {
             </span>
             <h2 className="max-w-xl font-display text-3xl leading-[1.1] tracking-tight text-ink balance sm:text-4xl">
               Seven builders. Ninety days. One stage. We&apos;re calling it
-              Point Seven.
+              PointSeven.
             </h2>
           </div>
           <p className="max-w-2xl text-lg leading-relaxed text-ink-2/80 pretty">
-            Not seven ideas — seven things already half-alive on a bench
-            somewhere. Each team gets cash, a full video kit to document the
+            Seven stupidly ambitious ideas and the team that has balls to make it happen.
+            Each team gets cash, a full video kit to document the
             entire non-linear mess of actually building something, and a hard
             deadline instead of a soft one.
           </p>
@@ -75,7 +75,7 @@ export default function PointSeven() {
 
         <div className="flex flex-col items-start gap-4 border-t border-line pt-8">
           <p className="max-w-lg text-lg leading-relaxed text-ink-2/80">
-            Point Seven isn&apos;t open yet — the community is. Join now and
+            PointSeven isn&apos;t open yet — the community is. Join now and
             you&apos;ll be first to know the moment applications open.
           </p>
           <Button tallyOpen={TALLY_FORM_ID} size="lg">
