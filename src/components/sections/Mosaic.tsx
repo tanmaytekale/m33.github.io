@@ -39,7 +39,7 @@ export default function Mosaic() {
           ))}
         </div>
         <Marginalia rotate={2} className="self-end text-cream/40">
-          not all of these are real. does it matter?
+          dude, just build.
         </Marginalia>
       </Container>
     </section>
