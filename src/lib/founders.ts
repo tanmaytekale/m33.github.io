@@ -3,5 +3,5 @@ export const FOUNDERS = [
   { src: "/assets/steve-jobs.png", name: "Steve Jobs", tag: "before the keynote" },
   { src: "/assets/alex-karp.png", name: "Alex Karp", tag: "Palantir" },
   { src: "/assets/idk.png", name: "???", tag: "we genuinely don't know" },
-  { src: "/assets/gilfoyle.png", name: "Gilfoyle", tag: "technically fictional" },
+  { src: "/assets/gilfoyle.png", name: "Gilfoyle", tag: "we like him, dont we" },
 ];
