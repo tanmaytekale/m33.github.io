@@ -16,11 +16,11 @@ export default function Mosaic() {
             {String(FOUNDERS.length).padStart(2, "0")} / {String(FOUNDERS.length).padStart(2, "0")}
           </span>
         </div>
-        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+        <div className="flex flex-wrap justify-center gap-2.5 sm:grid sm:grid-cols-5">
           {FOUNDERS.map((founder) => (
             <figure
               key={founder.name}
-              className="group relative aspect-square overflow-hidden rounded-md bg-ink-2"
+              className="group relative aspect-square w-[calc((100%-1.25rem)/3)] overflow-hidden rounded-md bg-ink-2 sm:w-auto"
             >
               <Image
                 src={founder.src}

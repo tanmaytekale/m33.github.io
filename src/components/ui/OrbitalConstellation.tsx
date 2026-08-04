@@ -15,10 +15,28 @@ const RADIUS = 330;
 // count as the "08 fields we back" line this brand keeps repeating.
 const LABELS = ["ROCKETS", "CHIPS", "ENERGY", "BRAINS", "DEFENSE", "CELLS", "SPACE", "ROBOTS"];
 
+// Deterministic hash -> [0,1), so the "chaotic" jitter below is stable
+// across server/client renders instead of actually random.
+function seeded(seed: string) {
+  let h = 1779033703 ^ seed.length;
+  for (let i = 0; i < seed.length; i++) {
+    h = Math.imul(h ^ seed.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  h = Math.imul(h ^ (h >>> 16), 2246822507);
+  h = Math.imul(h ^ (h >>> 13), 3266489909);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+
 const NODES: Node[] = LABELS.map((label, i) => {
-  const angle = (-90 + (360 / LABELS.length) * i) * (Math.PI / 180);
-  const x = Math.round(CENTER + RADIUS * Math.cos(angle));
-  const y = Math.round(CENTER + RADIUS * Math.sin(angle));
+  const baseAngle = -90 + (360 / LABELS.length) * i;
+  // A little chaotic, not evenly spaced: nudge each node's angle and
+  // distance from center off the perfect octagon.
+  const angle = (baseAngle + (seeded(label) - 0.5) * 26) * (Math.PI / 180);
+  const radius = RADIUS + (seeded(label + "r") - 0.5) * 90;
+  const x = Math.round(CENTER + radius * Math.cos(angle));
+  const y = Math.round(CENTER + radius * Math.sin(angle));
   return { label, x, y, labelDy: y < CENTER ? -22 : 30 };
 });
 

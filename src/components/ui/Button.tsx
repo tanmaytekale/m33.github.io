@@ -62,8 +62,6 @@ export default function Button({
         className={classes}
         data-tally-open={tallyOpen}
         data-tally-layout="modal"
-        data-tally-emoji-text="🚀"
-        data-tally-emoji-animation="wave"
       >
         {children}
       </button>
