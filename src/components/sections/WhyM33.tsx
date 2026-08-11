@@ -29,6 +29,22 @@ export default function WhyM33() {
             half-built in your garage. We&apos;ll worry about the pitch
             later — or not at all.
           </p>
+          <p className="max-w-md text-lg leading-relaxed text-ink-2/80 pretty">
+            This started with a lunar rover, not a strategy memo. Building
+            one in India, we kept hitting a wall that had nothing to do with
+            talent — nobody takes a serious bet on a young builder before
+            they&apos;ve already proven themselves. Then we saw the US do
+            the opposite: same age, same rawness, a real bet made years
+            earlier. So we asked the only question worth asking — why
+            don&apos;t we have this here?
+          </p>
+          <p className="max-w-md text-lg leading-relaxed text-ink-2/80 pretty">
+            Every fund on earth is built on the same assumption: capital
+            creates companies. We don&apos;t buy it. Builders create
+            companies — capital, mentors and infrastructure just decide how
+            fast. So we start with the builder, not the pitch, and spend the
+            rest of our time removing what&apos;s in their way.
+          </p>
 
           <Marginalia
             rotate={2}

@@ -73,6 +73,29 @@ export default function PointSeven() {
           ))}
         </div>
 
+        <Reveal className="grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-2/50">
+              Who&apos;s eligible
+            </span>
+            <p className="text-base leading-relaxed text-ink-2/80">
+              14 to 26. Mumbai, Bengaluru, Hyderabad today — Delhi, Chennai
+              and Pune next. That band is a proxy, not the thesis: the real
+              rule is we bet on builders before anyone else does.
+            </p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-2/50">
+              What we&apos;re actually scoring
+            </span>
+            <p className="text-base leading-relaxed text-ink-2/80">
+              An 18-year-old at 6/10 skill but learning at 10/10 beats a
+              25-year-old at 9/10 skill learning at 4/10. Trajectory beats a
+              head start.
+            </p>
+          </div>
+        </Reveal>
+
         <div className="flex flex-col items-start gap-4 border-t border-line pt-8">
           <p className="max-w-lg text-lg leading-relaxed text-ink-2/80">
             PointSeven isn&apos;t open yet — the community is. Join now and

@@ -9,6 +9,7 @@ import { TALLY_FORM_ID } from "@/lib/config";
 
 const LINKS = [
   { href: "/#why", label: "Why m33" },
+  { href: "/#who", label: "Who we back" },
   { href: "/#program", label: "Program" },
   { href: "/events", label: "Meetups" },
 ];
