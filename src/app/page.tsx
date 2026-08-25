@@ -2,6 +2,7 @@ import Hero from "@/components/sections/Hero";
 import Manifesto from "@/components/sections/Manifesto";
 import WhyM33 from "@/components/sections/WhyM33";
 import WhoWeBack from "@/components/sections/WhoWeBack";
+import DomainScroll from "@/components/sections/DomainScroll";
 import Domains from "@/components/sections/Domains";
 import PointSeven from "@/components/sections/PointSeven";
 import Mosaic from "@/components/sections/Mosaic";
@@ -17,18 +18,13 @@ export default function Home() {
       <BigWords
         lines={["BUILD", "SOMETHING", "DIFFICULT."]}
         redIndex={2}
+        fontIndex={2}
         note="no, seriously, difficult"
         className="border-t border-line"
       />
       <WhyM33 />
       <WhoWeBack />
-      <BigWords
-        lines={["ROCKETS", "ROBOTS", "BRAINS", "CHIPS", "CELLS", "???"]}
-        size="lg"
-        mutedIndex={5}
-        scramble
-        className="border-t border-line bg-cream-2"
-      />
+      <DomainScroll />
       <Domains />
       <PointSeven />
       <Mosaic />

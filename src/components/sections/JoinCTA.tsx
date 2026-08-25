@@ -9,11 +9,12 @@ export default function JoinCTA() {
       <OrbitalField
         tone="cream"
         variant="center"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[1100px] w-[1100px] -translate-x-1/2 -translate-y-1/2 opacity-50"
+        strong
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[950px] w-[950px] -translate-x-1/2 -translate-y-1/2"
       />
       <Container className="relative flex flex-col items-center gap-8 text-center">
         <span className="font-mono text-xs uppercase tracking-[0.14em] text-cream/70">
-          The community is open now — Point Seven comes later
+          The community is open now · Point Seven comes later
         </span>
         <h2 className="max-w-3xl font-display text-5xl leading-[1.05] tracking-tight balance sm:text-6xl lg:text-7xl">
           Bad ideas welcome.

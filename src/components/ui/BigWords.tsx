@@ -13,6 +13,8 @@ type BigWordsProps = {
   mutedIndex?: number;
   /** index of a line to render in the red accent color */
   redIndex?: number;
+  /** index of a line to render in the São Torpes accent font instead of the default display face */
+  fontIndex?: number;
   /** a small handwritten aside placed near the type */
   note?: string;
   /** "xl" for 2-4 word statements, "lg" for longer word stacks */
@@ -32,6 +34,7 @@ export default function BigWords({
   align = "left",
   mutedIndex,
   redIndex,
+  fontIndex,
   note,
   size = "xl",
   scramble = false,
@@ -57,6 +60,7 @@ export default function BigWords({
                 tone === "cream" ? "text-cream" : "text-ink",
                 redIndex === i && "text-red",
                 mutedIndex === i && (tone === "cream" ? "text-cream/25" : "text-ink/20"),
+                fontIndex === i && "font-sao",
                 scramble && "cursor-default transition-transform duration-300 hover:scale-[1.02]",
               )}
             >

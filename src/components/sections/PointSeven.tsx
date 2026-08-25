@@ -7,7 +7,7 @@ import { TALLY_FORM_ID } from "@/lib/config";
 
 const STATS = [
   { value: "07", label: "Builders, per cohort" },
-  { value: "₹4,00,000", label: "Per team, no strings" },
+  { value: "$5,000", label: "Per team, no strings" },
   { value: "90", label: "Days to build" },
   { value: "Day 91", label: "D-Day, Bengaluru" },
 ];
@@ -16,12 +16,12 @@ const TIMELINE = [
   { day: "Day 00", text: "Seven teams get selected. No more, no less. You get the cash, the camera kit, and a very firm deadline." },
   { day: "Day 45", text: "Roughly the point where something breaks in a way you didn't plan for. This is normal. Keep the camera rolling." },
   { day: "Day 90", text: "Build stops. Whatever exists on the bench at midnight is what walks on stage." },
-  { day: "Day 91 — D-Day", text: "You're in Bengaluru, on a stage, in front of companies, investors and whoever else decided to show up. Pitch the thing, not the plan for the thing." },
+  { day: "Day 91 · D-Day", text: "You're in Bengaluru, on a stage, in front of companies, investors and whoever else decided to show up. Pitch the thing, not the plan for the thing." },
 ];
 
 export default function PointSeven() {
   return (
-    <section id="program" className="relative scroll-mt-24 overflow-hidden border-t border-line bg-cream-2 py-16 sm:py-24">
+    <section id="program" className="relative scroll-mt-18 overflow-hidden border-t border-line bg-cream-2 py-16 sm:py-24">
       <OrbitalField
         variant="corner"
         tone="red"
@@ -73,32 +73,9 @@ export default function PointSeven() {
           ))}
         </div>
 
-        <Reveal className="grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
-          <div className="flex flex-col gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-2/50">
-              Who&apos;s eligible
-            </span>
-            <p className="text-base leading-relaxed text-ink-2/80">
-              14 to 26. Mumbai, Bengaluru, Hyderabad today — Delhi, Chennai
-              and Pune next. That band is a proxy, not the thesis: the real
-              rule is we bet on builders before anyone else does.
-            </p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-2/50">
-              What we&apos;re actually scoring
-            </span>
-            <p className="text-base leading-relaxed text-ink-2/80">
-              An 18-year-old at 6/10 skill but learning at 10/10 beats a
-              25-year-old at 9/10 skill learning at 4/10. Trajectory beats a
-              head start.
-            </p>
-          </div>
-        </Reveal>
-
         <div className="flex flex-col items-start gap-4 border-t border-line pt-8">
           <p className="max-w-lg text-lg leading-relaxed text-ink-2/80">
-            PointSeven isn&apos;t open yet — the community is. Join now and
+            PointSeven isn&apos;t open yet, but the community is. Join now and
             you&apos;ll be first to know the moment applications open.
           </p>
           <Button tallyOpen={TALLY_FORM_ID} size="lg">

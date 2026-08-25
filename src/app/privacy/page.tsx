@@ -3,7 +3,7 @@ import Container from "@/components/ui/Container";
 import PageHeader from "@/components/layout/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Privacy — m33",
+  title: "Privacy · m33",
   description: "How m33 handles applicant and member data.",
 };
 
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <Container className="flex max-w-2xl flex-col gap-6 text-lg leading-relaxed text-ink-2/80">
           <p>
             m33 collects only what&apos;s needed to evaluate an application and,
-            for members, to run the community — contact details, project
+            for members, to run the community: contact details, project
             information, and anything you choose to share in updates.
           </p>
           <p>

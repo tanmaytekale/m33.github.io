@@ -28,6 +28,7 @@
   --font-sans: var(--font-instrument), "Instrument Sans", ui-sans-serif, sans-serif;
   --font-mono: var(--font-label-mono), "IBM Plex Mono", ui-monospace, monospace;
   --font-marginalia: var(--font-marginalia-family), "Caveat", cursive;
+  --font-sao: var(--font-sao-torpes), "São Torpes", ui-sans-serif, sans-serif;
 
   /* ---- radii ---- */
   --radius-sm: 0.5rem;
@@ -115,6 +116,14 @@ body {
 
 .pretty {
   text-wrap: pretty;
+}
+
+/* Blueprint-style stroke reveal — paired with pathLength={1} in SVG markup
+   so every drawable primitive (path/line/circle/rect) starts fully hidden
+   and is "drawn" by animating stroke-dashoffset toward 0 via JS. */
+[data-draw] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 
 @keyframes orbital-spin {

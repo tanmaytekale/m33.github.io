@@ -85,7 +85,7 @@ export default function Hero() {
                 "radial-gradient(circle, #f4efe4 0%, rgba(244,239,228,0.35) 55%, transparent 75%)",
             }}
           />
-          <OrbitalField tone="cream" variant="corner" className="absolute inset-0 h-full w-full opacity-60" />
+          <OrbitalField tone="cream" variant="corner" fast className="absolute inset-0 h-full w-full opacity-60" />
           <OrbitalConstellation tone="cream" className="absolute inset-0 h-full w-full opacity-90" />
         </div>
       </Container>

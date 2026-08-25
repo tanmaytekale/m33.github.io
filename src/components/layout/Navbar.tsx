@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
@@ -14,8 +15,76 @@ const LINKS = [
   { href: "/events", label: "Meetups" },
 ];
 
+function scrollToId(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  // Measure the real sticky header height instead of relying on a
+  // scroll-margin value staying in sync with it, so the section lands
+  // flush under the nav with no sliver of the previous section peeking
+  // through above it.
+  const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+  const top = window.scrollY + el.getBoundingClientRect().top - headerHeight;
+  window.scrollTo({ top, behavior: "smooth" });
+}
+
+// The home page has GSAP ScrollTrigger pins that can shift section
+// positions a beat after mount. Wait for this specific section's own
+// offset to stop moving before jumping to it — watching whole-page height
+// instead would also wait on unrelated below-the-fold image loads (e.g. a
+// large event cover further down) that never affect this section's
+// position at all.
+function scrollToIdWhenStable(id: string) {
+  const start = Date.now();
+  let lastTop = NaN;
+  let stableFrames = 0;
+  function tick() {
+    const el = document.getElementById(id);
+    const top = el?.getBoundingClientRect().top ?? NaN;
+    if (top === lastTop) {
+      stableFrames++;
+    } else {
+      stableFrames = 0;
+      lastTop = top;
+    }
+    if (stableFrames >= 3 || Date.now() - start > 1500) {
+      scrollToId(id);
+    } else {
+      requestAnimationFrame(tick);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const pendingScrollId = useRef<string | null>(null);
+
+  // These links are in-page anchors on the one-pager, not real routes, so
+  // the URL bar should never show a #hash for them. On "/" that just means
+  // scrolling instead of letting the browser's default anchor-jump happen.
+  // From another page (e.g. /events) there's nothing to scroll to yet, so
+  // navigate to "/" itself (no hash) and scroll once that page has mounted.
+  function handleAnchorClick(e: React.MouseEvent, href: string) {
+    if (!href.includes("#")) return; // real route (e.g. /events) — let Link navigate normally
+    const id = href.split("#")[1];
+    e.preventDefault();
+    setOpen(false);
+    if (pathname === "/") {
+      scrollToId(id);
+    } else {
+      pendingScrollId.current = id;
+      router.push("/");
+    }
+  }
+
+  useEffect(() => {
+    if (pathname !== "/" || !pendingScrollId.current) return;
+    const id = pendingScrollId.current;
+    pendingScrollId.current = null;
+    scrollToIdWhenStable(id);
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-cream/10 bg-ink">
@@ -30,6 +99,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
+              onClick={(e) => handleAnchorClick(e, link.href)}
               className="text-sm tracking-wide text-cream/65 transition-colors hover:text-cream"
             >
               {link.label}
@@ -72,7 +142,10 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  handleAnchorClick(e, link.href);
+                  setOpen(false);
+                }}
                 className="py-3 font-display text-2xl text-cream"
               >
                 {link.label}

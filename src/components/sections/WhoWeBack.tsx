@@ -34,12 +34,12 @@ const SCORES = [
 
 export default function WhoWeBack() {
   return (
-    <section id="who" className="relative scroll-mt-24 overflow-hidden border-t border-line py-16 sm:py-24">
+    <section id="who" className="relative scroll-mt-18 overflow-hidden border-t border-line py-16 sm:py-24">
       <Container className="relative flex flex-col gap-14">
         <SectionHeading
           eyebrow="Who we back"
           title="Not résumés. Not pedigree. People who build the craziest shit."
-          description="Credentials are a lagging indicator — by the time they exist, everyone else has already noticed the builder too. We're looking earlier than that: for ambition, taste, and the kind of obsession that doesn't ask permission."
+          description="Credentials are a lagging indicator: by the time they exist, everyone else has already noticed the builder too. We're looking earlier than that, for ambition, taste, and the kind of obsession that doesn't ask permission."
         />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -55,7 +55,7 @@ export default function WhoWeBack() {
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h3 className="font-display text-2xl text-ink">How we actually score it</h3>
             <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-2/50">
-              never asked directly — inferred from evidence
+              never asked directly, inferred from evidence
             </span>
           </div>
 
