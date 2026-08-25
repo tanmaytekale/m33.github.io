@@ -7,11 +7,11 @@ export default function EventCard({ event }: { event: EventItem }) {
   return (
     <Link
       href={`/events/${event.slug}`}
-      className="group grid gap-6 border-t border-line py-10 first:border-t-0 first:pt-0 sm:grid-cols-[220px_1fr] sm:gap-10"
+      className="group flex h-full flex-col gap-4 rounded-2xl border border-line bg-paper p-4 shadow-[0_1px_2px_rgba(28,23,18,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(28,23,18,0.28)]"
     >
-      <EventCover event={event} aspect="aspect-[4/3]" rounded="md" />
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-3">
+      <EventCover event={event} aspect="aspect-square" rounded="lg" />
+      <div className="flex flex-1 flex-col gap-2 px-1 pb-1">
+        <div className="flex flex-wrap items-center gap-2">
           <Tag tone={event.kind === "upcoming" ? "red" : "muted"}>
             {event.kind === "upcoming" ? "Upcoming" : "Past"}
           </Tag>
@@ -19,11 +19,11 @@ export default function EventCard({ event }: { event: EventItem }) {
             {event.dateLabel}
           </span>
         </div>
-        <h3 className="font-display text-3xl tracking-tight text-ink transition-colors group-hover:text-red">
+        <h3 className="font-display text-2xl tracking-tight text-ink transition-colors group-hover:text-red">
           {event.title}
         </h3>
-        <p className="max-w-lg text-base leading-relaxed text-ink-2/75">{event.description}</p>
-        <span className="text-sm text-ink-2/55">{event.location}</span>
+        <p className="line-clamp-2 text-sm leading-relaxed text-ink-2/70">{event.description}</p>
+        <span className="mt-auto text-xs text-ink-2/55">{event.location}</span>
       </div>
     </Link>
   );

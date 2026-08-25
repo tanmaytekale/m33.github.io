@@ -8,8 +8,8 @@ import BigWords from "@/components/ui/BigWords";
 import { getUpcomingEvents, getPastEvents } from "@/lib/eventsStore";
 
 export const metadata: Metadata = {
-  title: "Meetups — m33",
-  description: "DeepTech Builders of Bombay — casual meetups for people building deeptech in Mumbai.",
+  title: "Meetups · m33",
+  description: "DeepTech Builders meetups, city by city. No panels, no pitches, no agenda.",
 };
 
 export default function EventsPage() {
@@ -21,42 +21,42 @@ export default function EventsPage() {
     <>
       <PageHeader
         eyebrow="Meetups"
-        title="DeepTech Builders of Bombay."
-        description="A casual meetup for people building in deeptech in Mumbai. No panels. No pitches. No agenda."
+        title="DeepTech Builders."
+        description="A casual meetup for people building in deeptech, city by city. No panels. No pitches. No agenda."
       />
 
       {next && <NextUpHero event={next} />}
 
       {rest.length > 0 && (
         <section className="py-16 sm:py-20">
-          <Container className="flex flex-col gap-2">
+          <Container className="flex flex-col gap-6">
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-2/50">
               Also upcoming
             </span>
-            <Reveal>
-              <div>
-                {rest.map((event) => (
-                  <EventCard key={event.slug} event={event} />
-                ))}
-              </div>
-            </Reveal>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((event, i) => (
+                <Reveal key={event.slug} delay={(i % 3) * 0.06} className="h-full">
+                  <EventCard event={event} />
+                </Reveal>
+              ))}
+            </div>
           </Container>
         </section>
       )}
 
       {past.length > 0 && (
         <section className="border-t border-line py-16 sm:py-20">
-          <Container className="flex flex-col gap-2">
+          <Container className="flex flex-col gap-6">
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-2/50">
               Past meetups
             </span>
-            <Reveal>
-              <div>
-                {past.map((event) => (
-                  <EventCard key={event.slug} event={event} />
-                ))}
-              </div>
-            </Reveal>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {past.map((event, i) => (
+                <Reveal key={event.slug} delay={(i % 3) * 0.06} className="h-full">
+                  <EventCard event={event} />
+                </Reveal>
+              ))}
+            </div>
           </Container>
         </section>
       )}
@@ -70,6 +70,7 @@ export default function EventsPage() {
       <BigWords
         lines={["COME", "BUILD", "HISTORY."]}
         redIndex={2}
+        fontIndex={2}
         align="center"
         note="ep0 already happened, you're late"
         className="border-t border-line"

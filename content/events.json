@@ -1,34 +1,32 @@
 [
   {
-    "id": "dbb-ep1",
-    "slug": "dbb-ep1",
     "title": "DeepTech Builders of Bombay: Aerospace & Defense",
     "date": "2026-08-16",
-    "dateLabel": "16 August 2026",
     "timeRange": "2PM → 5PM",
     "location": "Mumbai, India",
-    "kind": "upcoming",
     "description": "A casual meetup for people building in aerospace & defense in Bombay. No panels, no pitches, no agenda.",
-    "longDescription": "Episode 1 of DeepTech Builders of Bombay, this time narrowed in on aerospace and defense. No panels, no pitches, no agenda — just founders, builders, investors and enthusiasts working in the space showing up, talking shop, and exchanging ideas. Register on Luma for the exact venue.",
-    "attendees": 18,
-    "tone": "ink",
-    "coverImage": "/events/dbb-ep1.png",
+    "longDescription": "Episode 1 of DeepTech Builders of Bombay, this time narrowed in on aerospace and defense. No panels, no pitches, no agenda. Just founders, builders, investors and enthusiasts working in the space showing up, talking shop, and exchanging ideas.",
+    "coverImage": "/events/dbb-ep1.webp",
     "lumaUrl": "https://luma.com/tvqsybui"
   },
   {
-    "id": "dbb-ep0",
-    "slug": "dbb-ep0",
     "title": "DeepTech Builders of Bombay",
     "date": "2026-07-11",
-    "dateLabel": "11 July 2026",
     "timeRange": "2PM → 4PM",
     "location": "Mumbai, India",
-    "kind": "past",
-    "description": "The first DeepTech Builders of Bombay meetup — a casual gathering for the people building in deeptech in Bombay.",
-    "longDescription": "The one that started it. No panels, no pitches, no agenda — just people building across robotics, aerospace, biotech, semiconductors, energy, manufacturing, defense and space, in one room in Bombay, talking about what they're actually working on. 44 people showed up.",
-    "attendees": 44,
-    "tone": "red",
+    "description": "The first DeepTech Builders of Bombay meetup, a casual gathering for the people building in deeptech in Bombay.",
+    "longDescription": "The one that started it. No panels, no pitches, no agenda. Just people building across robotics, aerospace, biotech, semiconductors, energy, manufacturing, defense and space, in one room in Bombay, talking about what they're actually working on.",
     "coverImage": "/events/dbb-ep0.avif",
     "lumaUrl": "https://luma.com/17qvj5kz"
+  },
+  {
+    "title": "DeepTech Builders of Bangalore",
+    "date": "2026-09-26",
+    "timeRange": "2PM → 6PM",
+    "location": "Bengaluru, India",
+    "description": "A casual meetup for people building in deeptech in Bangalore. No panels, no pitches, no agenda.",
+    "longDescription": "DeepTech Builders comes to Bangalore. No panels, no pitches, no agenda. Just founders, builders, investors and enthusiasts across robotics, aerospace, biotech, semiconductors, energy, manufacturing, defense and space, in one room, talking about what they're actually building. Approval required to register. Luma will confirm your spot.",
+    "coverImage": "/events/dbb-blr.webp",
+    "lumaUrl": "https://luma.com/tuskdv5u"
   }
 ]

@@ -13,7 +13,7 @@ export default function Meetups() {
   const totalHosted = past.length;
 
   return (
-    <section id="meetups" className="relative scroll-mt-24 overflow-hidden border-t border-line py-16 sm:py-24">
+    <section id="meetups" className="relative scroll-mt-18 overflow-hidden border-t border-line py-16 sm:py-24">
       <OrbitalField
         variant="drift"
         className="pointer-events-none absolute -right-[18%] -bottom-[35%] h-[600px] w-[600px] opacity-30"
@@ -33,10 +33,9 @@ export default function Meetups() {
               We get in a room and build.
             </h2>
             <p className="max-w-md text-lg leading-relaxed text-ink-2/80 pretty">
-              DeepTech Builders of Bombay — no panels, no pitches, no agenda.
-              Just people building across robotics, aerospace, biotech,
-              chips, energy and defense, in one room, talking about what
-              they&apos;re actually working on.
+              No panels, no pitches, no agenda. Just people building across
+              robotics, aerospace, biotech, chips, energy and defense, in one
+              room, talking about what they&apos;re actually working on.
             </p>
           </div>
           <Button href="/events" variant="secondary">
@@ -45,16 +44,16 @@ export default function Meetups() {
         </div>
 
         {featured.length > 0 ? (
-          <Reveal>
-            <div>
-              {featured.map((event) => (
-                <EventCard key={event.slug} event={event} />
-              ))}
-            </div>
-          </Reveal>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((event, i) => (
+              <Reveal key={event.slug} delay={(i % 3) * 0.06} className="h-full">
+                <EventCard event={event} />
+              </Reveal>
+            ))}
+          </div>
         ) : (
           <p className="border-t border-line pt-10 text-ink-2/60">
-            Nothing on the calendar yet — the first one is coming together. Check back soon.
+            Nothing on the calendar yet. The first one is coming together. Check back soon.
           </p>
         )}
       </Container>
