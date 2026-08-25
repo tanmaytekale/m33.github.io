@@ -15,8 +15,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap gap-x-10 gap-y-4 text-sm">
-          <a href="mailto:hello@m33.build" className="text-cream/60 transition-colors hover:text-red-3">
-            hello@m33.build
+          <a href="mailto:yap@m33hq.com" className="text-cream/60 transition-colors hover:text-red-3">
+            yap@m33hq.com
           </a>
           <a href="https://x.com/m33hq" className="text-cream/60 transition-colors hover:text-red-3">
             Twitter

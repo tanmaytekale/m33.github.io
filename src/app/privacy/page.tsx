@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           <p>
             Applicants who aren&apos;t accepted may request deletion of their
             submitted information at any time by writing to
-            hello@m33.build.
+            yap@m33hq.com.
           </p>
         </Container>
       </section>
