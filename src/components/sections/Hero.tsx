@@ -6,7 +6,7 @@ import RedRule from "@/components/ui/RedRule";
 import Marginalia from "@/components/ui/Marginalia";
 import { TALLY_FORM_ID } from "@/lib/config";
 
-const HEADLINE = "Build the thing that shouldn't exist yet.";
+const HEADLINE = "Community of the Most Ambitious DeepTech Builders";
 
 function AnimatedHeadline({ text }: { text: string }) {
   const words = text.split(" ");

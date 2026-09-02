@@ -55,7 +55,7 @@ export default function PointSeven() {
 
         <div className="grid grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4">
           {STATS.map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-2">
+            <div key={stat.label} className="flex flex-col items-center gap-2 text-center">
               <span className="font-display text-3xl text-ink sm:text-4xl">{stat.value}</span>
               <span className="text-sm text-ink-2/60">{stat.label}</span>
             </div>
@@ -66,7 +66,7 @@ export default function PointSeven() {
           <div className="absolute bottom-2 left-1 top-2 w-px bg-red/30" aria-hidden="true" />
           {TIMELINE.map((item) => (
             <Reveal key={item.day} className="relative grid gap-1 py-5 sm:grid-cols-[160px_1fr] sm:gap-8">
-              <span className="absolute -left-8 top-2 h-[8px] w-[8px] rounded-full bg-red sm:-left-10" />
+              <span className="absolute -left-8 top-6 h-[8px] w-[8px] rounded-full bg-red sm:-left-10" />
               <span className="font-mono text-sm uppercase tracking-wide text-red">{item.day}</span>
               <p className="max-w-xl text-base leading-relaxed text-ink-2/80">{item.text}</p>
             </Reveal>
