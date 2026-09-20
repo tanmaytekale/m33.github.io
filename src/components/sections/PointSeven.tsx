@@ -6,17 +6,18 @@ import OrbitalField from "@/components/ui/OrbitalField";
 import { TALLY_FORM_ID } from "@/lib/config";
 
 const STATS = [
-  { value: "07", label: "Builders, per cohort" },
-  { value: "$5,000", label: "Per team, no strings" },
-  { value: "90", label: "Days to build" },
-  { value: "Day 91", label: "D-Day, Bengaluru" },
+  { value: "07", label: "Teams, per cohort" },
+  { value: "45", label: "Days to build" },
+  { value: "Hyderabad", label: "One shared warehouse" },
+  { value: "24/7", label: "Machine + fab access" },
 ];
 
 const TIMELINE = [
-  { day: "Day 00", text: "Seven teams get selected. No more, no less. You get the cash, the camera kit, and a very firm deadline." },
-  { day: "Day 45", text: "Roughly the point where something breaks in a way you didn't plan for. This is normal. Keep the camera rolling." },
-  { day: "Day 90", text: "Build stops. Whatever exists on the bench at midnight is what walks on stage." },
-  { day: "Day 91 · D-Day", text: "You're in Bengaluru, on a stage, in front of companies, investors and whoever else decided to show up. Pitch the thing, not the plan for the thing." },
+  { day: "Select", text: "Seven teams building aerospace and defense hardware get picked. No more, no less." },
+  { day: "Build", text: "Every team moves into the same warehouse and builds under one roof, with access to every machine they need." },
+  { day: "Access", text: "Fabrication, electronics, testing rigs, and operators who've actually shipped hardware before, all on tap." },
+  { day: "Operate", text: "We run procurement and logistics, and handle the compliance that comes with testing and running an aerospace and defense company." },
+  { day: "Demo", text: "Forty-five days later, the teams show what they built." },
 ];
 
 export default function PointSeven() {
@@ -41,15 +42,16 @@ export default function PointSeven() {
               .7
             </span>
             <h2 className="max-w-xl font-display text-3xl leading-[1.1] tracking-tight text-ink balance sm:text-4xl">
-              Seven builders. Ninety days. One stage. We&apos;re calling it
-              PointSeven.
+              Seven builders. Forty-five days. One warehouse. We&apos;re
+              calling it PointSeven.
             </h2>
           </div>
           <p className="max-w-2xl text-lg leading-relaxed text-ink-2/80 pretty">
-            Seven stupidly ambitious ideas and the team that has balls to make it happen.
-            Each team gets cash, a full video kit to document the
-            entire non-linear mess of actually building something, and a hard
-            deadline instead of a soft one.
+            PointSeven is a residency for aerospace and defense builders.
+            Seven teams move into the same warehouse, get access to every
+            machine they need, and draw from a shared capital pool. We handle
+            the compliance that comes with testing and running an aerospace
+            and defense company, so the team just builds.
           </p>
         </Reveal>
 

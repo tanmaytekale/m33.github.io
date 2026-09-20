@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://m33hq.com"),
   title: "m33",
   description:
-    "m33 is a private community for deeptech builders, open now. Point Seven ($5,000, a full camera kit and 90 days to build, ending on a demo day stage in Bengaluru) comes later for people already in the room.",
+    "m33 is a private community for deeptech builders, open now. PointSeven, a 45-day residency for aerospace and defense builders in Hyderabad, comes later for people already in the room.",
   icons: {
     icon: "/assets/logo.png",
     apple: "/assets/logo.png",
