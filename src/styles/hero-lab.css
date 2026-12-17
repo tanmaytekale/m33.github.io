@@ -1,0 +1,221 @@
+/* hero options page only */
+
+.hl-label {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 18px clamp(20px, 4vw, 56px);
+  font-size: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.hl-label b {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.hl-label span {
+  opacity: 0.75;
+}
+
+.hl-hero {
+  padding-bottom: clamp(56px, 7vw, 110px);
+  min-height: 100vh;
+}
+.hl-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border: 1.5px solid var(--cream);
+  border-radius: 999px;
+  padding: 10px 12px 10px 24px;
+  margin: 0 auto clamp(32px, 4vw, 56px);
+  max-width: 1060px;
+  color: var(--cream);
+}
+.hl-nav img {
+  width: 72px;
+}
+.hl-nav-links {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 16px;
+}
+.hl-nav-cta {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 800;
+  font-size: 15px;
+}
+.hl-hero .painting img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* a: the reach */
+.hl-a-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 2vw, 28px);
+}
+.hl-a-pair img {
+  aspect-ratio: 4 / 3;
+}
+.hl-a-pair .painting:first-child img {
+  object-position: 62% 50%;
+}
+.hl-a-foot {
+  display: grid;
+  grid-template-columns: auto minmax(320px, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-top: clamp(28px, 4vw, 52px);
+}
+.hl-a-title {
+  font-size: clamp(54px, 8.4vw, 124px);
+  line-height: 0.9;
+}
+.hl-a-copy {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 8px;
+}
+.hl-a .hero-sub {
+  font-size: clamp(20px, 2.2vw, 30px);
+}
+
+/* b: builders first */
+.hl-b-card img {
+  aspect-ratio: 16 / 7;
+  object-position: 50% 60%;
+}
+.hl-b-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-top: clamp(24px, 3vw, 44px);
+}
+.hl-b-title {
+  font-size: clamp(60px, 12.5vw, 190px);
+  line-height: 0.88;
+}
+.hl-b-copy {
+  display: grid;
+  gap: 22px;
+  padding-bottom: 10px;
+}
+.hl-b-copy .body-lg {
+  font-weight: 700;
+  font-stretch: 125%;
+}
+
+/* c: the poster */
+.hl-c-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: stretch;
+}
+.hl-c-left {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.hl-c-title {
+  font-size: clamp(70px, 15vw, 230px);
+  line-height: 0.84;
+  margin-bottom: 14px;
+}
+.hl-c-card {
+  display: flex;
+  flex-direction: column;
+}
+.hl-c-card img {
+  flex: 1;
+  min-height: 420px;
+  object-position: 70% 50%;
+}
+
+/* d: the room */
+.hl-d-title {
+  text-align: center;
+  font-size: clamp(60px, 13vw, 200px);
+  line-height: 0.9;
+}
+.hl-d-sub {
+  text-align: center;
+  max-width: 24ch;
+  margin: 18px auto 0;
+}
+.hl-d-actions .hero-actions {
+  justify-content: center;
+  margin: 28px 0 clamp(36px, 5vw, 64px);
+}
+.hl-d-card img {
+  aspect-ratio: 21 / 9;
+}
+.hl-d-strip {
+  list-style: none;
+  padding: 0;
+  margin: clamp(14px, 2vw, 24px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 1.5vw, 20px);
+}
+.hl-d-strip li {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 8px 8px 10px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.hl-d-strip img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 760px) {
+  .hl-nav-links {
+    display: none;
+  }
+  .hl-nav {
+    gap: 10px;
+    padding: 8px 8px 8px 16px;
+  }
+  .hl-nav img {
+    width: 52px;
+  }
+  .hl-nav-cta {
+    margin-left: auto;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .hl-a-pair,
+  .hl-a-foot,
+  .hl-b-row,
+  .hl-c-grid {
+    grid-template-columns: 1fr;
+  }
+  .hl-c-card img {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+  .hl-b-card img,
+  .hl-d-card img {
+    aspect-ratio: 4 / 3;
+  }
+  .hl-d-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
