@@ -1,4 +1,4 @@
-import { FACTS, PS, SCOPE_TICKER } from "../content";
+import { CLOSE, FACTS, PS, SCOPE_TICKER } from "../content";
 import { CountUp } from "./CountUp";
 import { OrbitField } from "./OrbitField";
 import { Reel } from "./Reel";
@@ -23,6 +23,9 @@ export function PointSeven() {
 
         <p className="ps-sub">{PS.sub}</p>
         <p className="body-lg ps-lede">{PS.lede}</p>
+        <a className="btn btn-orange pop ps-apply" href={CLOSE.href} target="_blank" rel="noreferrer noopener">
+          {CLOSE.cta}
+        </a>
 
         <ul className="facts" aria-label="pointseven at a glance">
           {FACTS.map((f) => (

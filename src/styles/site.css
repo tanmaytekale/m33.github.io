@@ -891,6 +891,10 @@ button {
   max-width: 54ch;
   margin-top: 18px;
 }
+.ps-apply {
+  position: relative;
+  margin-top: 28px;
+}
 .facts {
   position: relative;
   display: grid;
@@ -2580,7 +2584,7 @@ html {
   min-width: 36px;
   text-align: center;
 }
-/* the smallest phones: the bar tightens so the logo, the sign-up and the menu all fit */
+/* the smallest phones: the bar tightens so the logo, the apply button and the menu all fit */
 @media (max-width: 420px) {
   .topbar-inner {
     gap: 8px;

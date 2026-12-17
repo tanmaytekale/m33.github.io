@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { CLOSE, NAV } from "../content";
 
-/** until the form link is supplied, the button jumps to the sign-up section instead. */
+/** until the form link is supplied, the button jumps to the apply section instead. */
 const formReady = !CLOSE.href.startsWith("[add");
 
-/** the pill nav, stuck to the top: the mark on the left, the pointseven sign-up on the right. */
+/** the pill nav, stuck to the top: the mark on the left, the pointseven apply button on the right. */
 export function Header() {
   const [open, setOpen] = useState(false);
 
@@ -28,7 +28,7 @@ export function Header() {
           href={formReady ? CLOSE.href : "#signup"}
           {...(formReady ? { target: "_blank", rel: "noreferrer noopener" } : {})}
         >
-          pointseven sign-up
+          pointseven apply
         </a>
 
         <button

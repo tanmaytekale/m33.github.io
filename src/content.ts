@@ -323,10 +323,10 @@ export const PICK = {
 /* ---------------------------------------------------------------- close */
 
 export const CLOSE = {
-  title: "sign up for pointseven.",
+  title: "apply for pointseven.",
   line: "m33 · pointseven",
   sub: "cohort 1 · january 2027 · bangalore. seven teams, 45 days, one warehouse.",
-  cta: "sign up for cohort 1",
+  cta: "apply for cohort 1",
   /** the pointseven application form on tally. */
   href: "https://tally.so/r/ArPy0D",
 } as const;
@@ -404,7 +404,7 @@ export const REEL: readonly ReelShot[] = [
   { src: "./photos/f/m-reel-dinner.webp", alt: "builders standing and talking around a long dinner table at night", caption: "builders dinner, bangalore", credit: "photo: m33" },
 ];
 
-/** the painting band before sign-up: one gesture, one line. */
+/** the painting band before the apply section: one gesture, one line. */
 export const INTERLUDE = {
   src: "./photos/f/athens.webp",
   alt: "plato pointing up and aristotle holding his hand flat toward the ground, a detail from raphael's fresco",
