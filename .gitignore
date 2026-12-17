@@ -1,5 +1,10 @@
 node_modules
 dist
-# originals and working notes stay on the computer, never in the public repo
+# originals and working notes stay on this computer, never in the public repo
 media-src
 .claude
+HANDOVER-m33-website.md
+m33-builders-list.md
+*.jpg
+hero-lab.html
+netlify.toml
