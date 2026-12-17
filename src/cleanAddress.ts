@@ -1,9 +1,8 @@
 import { SECTION_PATHS } from "./sections";
 
 /**
- * in-page links (href="#pointseven" and so on) scroll to their section, and the address bar shows the section's
- * own address (m33hq.com/pointseven) instead of a #. opening or sharing that address lands on the section and keeps it.
- * sections without an address of their own leave the bar at the home address.
+ * in-page links (href="#pointseven" and so on) scroll to their section and leave the address as plain m33hq.com, with no #.
+ * a section's own address (m33hq.com/pointseven) is for sharing: opening it lands on the section and keeps it in the bar.
  * the smooth scroll and where a section stops come from the css (scroll-behavior, scroll-padding-top, scroll-margin-top).
  */
 const PATH_FOR: Record<string, string> = Object.fromEntries(Object.entries(SECTION_PATHS).map(([path, id]) => [id, path]));
@@ -41,8 +40,9 @@ export function keepAddressClean(onHome: boolean): void {
     if (!jump(id)) return;
     ev.preventDefault();
     if (!onHome) return;
-    const next = addressFor(id);
-    if (next !== location.pathname + location.search) history.pushState({ section: id }, "", next);
+    // clicking keeps the plain home address (m33hq.com). a shared m33hq.com/pointseven stays as it is until you click on.
+    const home = base() + location.search;
+    if (home !== location.pathname + location.search) history.replaceState(history.state, "", home);
   });
 
   if (!onHome) {
