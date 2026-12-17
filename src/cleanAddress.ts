@@ -2,11 +2,9 @@ import { SECTION_PATHS } from "./sections";
 
 /**
  * in-page links (href="#pointseven" and so on) scroll to their section and leave the address as plain m33hq.com, with no #.
- * a section's own address (m33hq.com/pointseven) is for sharing: opening it lands on the section and keeps it in the bar.
+ * a section's own address (m33hq.com/pointseven) is for sharing: opening it lands on the section, and the bar then shows m33hq.com.
  * the smooth scroll and where a section stops come from the css (scroll-behavior, scroll-padding-top, scroll-margin-top).
  */
-const PATH_FOR: Record<string, string> = Object.fromEntries(Object.entries(SECTION_PATHS).map(([path, id]) => [id, path]));
-
 /** the folder the site lives in, e.g. "/" on m33hq.com */
 const base = (): string => location.pathname.replace(/[^/]*$/, "");
 const lastPart = (): string => decodeURIComponent(location.pathname.slice(base().length)).replace(/\.html$/, "");
@@ -25,9 +23,6 @@ function jump(id: string, instant = false): boolean {
   return true;
 }
 
-/** the address for a section: its own path, or the home address */
-const addressFor = (id: string): string => base() + (PATH_FOR[id] ?? "") + location.search;
-
 /** onHome: true on the home page, whose sections have addresses; the events page passes false. */
 export function keepAddressClean(onHome: boolean): void {
   document.addEventListener("click", (ev) => {
@@ -40,7 +35,7 @@ export function keepAddressClean(onHome: boolean): void {
     if (!jump(id)) return;
     ev.preventDefault();
     if (!onHome) return;
-    // clicking keeps the plain home address (m33hq.com). a shared m33hq.com/pointseven stays as it is until you click on.
+    // clicking keeps the plain home address (m33hq.com)
     const home = base() + location.search;
     if (home !== location.pathname + location.search) history.replaceState(history.state, "", home);
   });
@@ -50,17 +45,19 @@ export function keepAddressClean(onHome: boolean): void {
     return;
   }
 
-  // back and forward move between the sections you visited
-  window.addEventListener("popstate", () => {
-    const id = SECTION_PATHS[lastPart()];
+  // a # typed or followed while the page is already open: go there, then drop the #
+  window.addEventListener("hashchange", () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    history.replaceState(history.state, "", base() + location.search);
     if (id) jump(id);
-    else window.scrollTo({ top: 0 });
   });
 
-  // arriving: m33hq.com/pointseven, or an old m33hq.com/#pointseven link
+  // arriving: m33hq.com/pointseven (or an old m33hq.com/#pointseven link) opens on that section,
+  // and the address switches to plain m33hq.com straight away
   const fromHash = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : "";
   const id = fromHash || SECTION_PATHS[lastPart()] || "";
-  if (fromHash) history.replaceState(history.state, "", addressFor(fromHash));
+  const home = base() + location.search;
+  if (id && home !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", home);
   if (id) {
     history.scrollRestoration = "manual";
     // react draws the page just after this runs: try each frame until the section is there (about 3 s at most)
