@@ -181,7 +181,7 @@ export interface Provision {
 }
 
 export const PROVIDES: readonly Provision[] = [
-  { title: "the room", line: "seven teams living and building together. the propulsion team stuck on vibration asks the avionics team that solved it last week." },
+  { title: "the room", line: "seven teams living and building together for 45 days. when one team is stuck, the answer is usually a few desks away." },
   { title: "the network", line: "investors, defence buyers and industry engineers have a reason to visit. introductions follow the work, not a promise." },
   { title: "build and test", line: "machines on site in the warehouse, plus partner facilities for heavier testing." },
   { title: "support", line: "mentors from indian aerospace companies, supply-chain help, and company setup for teams not yet incorporated." },
